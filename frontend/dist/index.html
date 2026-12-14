@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LanBeam 邻传</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-4-4"/><path d="M20 15H7l4 4"/></svg></div>
+        <div>
+          <div class="brand-name">LanBeam</div>
+          <div class="brand-sub">邻传 · 同一网络，随手就传</div>
+        </div>
+      </div>
+
+      <div class="me" id="me">
+        <div class="me-name" id="me-name">—</div>
+        <div class="me-ip" id="me-ip"></div>
+      </div>
+
+      <div class="sec-title">附近设备 <span class="count" id="peer-count">0</span></div>
+      <ul class="peers" id="peers"></ul>
+      <div class="peers-empty" id="peers-empty">
+        <div class="radar"><span></span><span></span></div>
+        正在搜索同一局域网的设备…<br><small>对方也需要打开 LanBeam</small>
+      </div>
+
+      <form class="add" id="add-form">
+        <input id="add-ip" placeholder="手动添加 IP，如 192.168.1.8" autocomplete="off">
+        <button type="submit" class="btn small">添加</button>
+      </form>
+      <button class="btn ghost settings-btn" id="settings-btn">⚙ 设置</button>
+    </aside>
+
+    <main class="main">
+      <header class="target" id="target">
+        <div class="target-empty">← 先在左侧选择一台设备</div>
+      </header>
+
+      <section class="compose" id="compose">
+        <textarea id="text" placeholder="输入或粘贴文本，⌘/Ctrl + Enter 发送"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="send-text">发送文本</button>
+          <button class="btn" id="send-clip">发送剪贴板</button>
+          <span class="spacer"></span>
+          <button class="btn" id="send-files">发送文件</button>
+          <button class="btn" id="send-folder">发送文件夹</button>
+        </div>
+        <div class="hint">提示：直接把文件或文件夹拖进窗口即可发送</div>
+      </section>
+
+      <section class="feed-wrap">
+        <div class="sec-title">记录 <button class="link" id="clear-feed">清空</button></div>
+        <ul class="feed" id="feed"></ul>
+        <div class="feed-empty" id="feed-empty">还没有收发记录</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay drop" id="drop-overlay"><div class="drop-box" id="drop-text">松开即可发送</div></div>
+
+  <div class="overlay" id="settings">
+    <div class="dialog">
+      <h3>设置</h3>
+      <label>本机名称<input id="cfg-name" maxlength="40"></label>
+      <label>接收文件保存到
+        <div class="row"><input id="cfg-dir" readonly><button class="btn small" id="cfg-dir-btn">更改</button></div>
+      </label>
+      <label class="check"><input type="checkbox" id="cfg-autocopy"> 收到文本时自动复制到剪贴板</label>
+      <label class="check"><input type="checkbox" id="cfg-confirm"> 接收文件前需要我确认</label>
+      <div class="dialog-actions">
+        <button class="btn" id="cfg-cancel">取消</button>
+        <button class="btn primary" id="cfg-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="offer">
+    <div class="dialog">
+      <h3 id="offer-title">收到文件</h3>
+      <div class="offer-body" id="offer-body"></div>
+      <div class="dialog-actions">
+        <button class="btn" id="offer-no">拒绝</button>
+        <button class="btn primary" id="offer-yes">接收</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

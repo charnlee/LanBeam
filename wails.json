@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "LanBeam",
+  "outputfilename": "LanBeam",
+  "frontend:dir": "frontend",
+  "frontend:install": "",
+  "frontend:build": "",
+  "wailsjsdir": "",
+  "author": {
+    "name": "LanBeam contributors"
+  },
+  "info": {
+    "companyName": "LanBeam",
+    "productName": "LanBeam",
+    "productVersion": "1.0.0",
+    "copyright": "MIT License",
+    "comments": "LanBeam 邻传：局域网文件与文本互传"
+  }
+}
