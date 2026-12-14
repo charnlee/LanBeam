@@ -28,13 +28,16 @@ func main() {
 		OnShutdown:       app.shutdown,
 		Bind:             []interface{}{app},
 		DragAndDrop:      &options.DragAndDrop{EnableFileDrop: true, DisableWebViewDrop: true},
-		Mac:              &mac.Options{About: &mac.AboutInfo{Title: "LanBeam 邻传", Message: "同一网络，随手就传。\n局域网文件与文本互传工具。"}},
-		Windows:          &windows.Options{},
+		Mac: &mac.Options{
+			TitleBar: mac.TitleBarHiddenInset(),
+			About:    &mac.AboutInfo{Title: "LanBeam 邻传", Message: "同一网络，随手就传。\n局域网文件与文本互传工具。"},
+		},
+		Windows: &windows.Options{},
 	}
 	if os.Getenv("LANBEAM_MULTI") == "" {
 		opts.SingleInstanceLock = &options.SingleInstanceLock{
 			UniqueId:               "io.github.lanbeam",
-			OnSecondInstanceLaunch: func(d options.SecondInstanceData) { app.onSecondInstance(d) },
+			OnSecondInstanceLaunch: func(options.SecondInstanceData) { app.onSecondInstance() },
 		}
 	}
 	if err := wails.Run(opts); err != nil {
